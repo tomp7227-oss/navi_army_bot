@@ -29,8 +29,10 @@ DRAFTS_FILE = "drafts.json"
 CAPTION_LIMIT = 1024
 
 # ---- Источники новостей (RSS). Сюда можно добавлять новые ленты. ----
+# (название, адрес, брать ли картинку со страницы новости)
 FEEDS = [
-    ("Sports.ru Кибер", "https://cyber.sports.ru/rss/topnews.xml"),
+    ("Sports.ru Кибер", "https://cyber.sports.ru/rss/topnews.xml", True),
+    ("Google Новости", "https://news.google.com/rss/search?q=NAVI+CS2+when%3A2d&hl=ru&gl=RU&ceid=RU%3Aru", False),
 ]
 NAVI_RE = re.compile(r"\b(navi|нави)\b|natus vincere|натус винсере", re.IGNORECASE)
 RUMOR_WORDS = ["слух", "инсайд", "может перейти", "может покинуть", "может уйти",
@@ -178,7 +180,13 @@ def clean_text(raw):
 
 def parse_feed(xml_bytes):
     """Разбирает RSS и возвращает список записей."""
-    root = ET.fromstring(xml_bytes)
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        # частая причина: одиночный "&" в адресах; экранируем и пробуем ещё раз
+        text = xml_bytes.decode("utf-8", errors="replace")
+        text = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", text)
+        root = ET.fromstring(text.encode("utf-8"))
     items = []
     for it in root.iter("item"):
         image = None
@@ -197,8 +205,13 @@ def parse_feed(xml_bytes):
                     date = date.replace(tzinfo=datetime.timezone.utc)
             except Exception:
                 date = None
+        source_name = clean_text(it.findtext("source"))
+        title = clean_text(it.findtext("title"))
+        if source_name and title.endswith(" - " + source_name):
+            title = title[: -len(" - " + source_name)]
         items.append({
-            "title": clean_text(it.findtext("title")),
+            "source": source_name,
+            "title": title,
             "link": (it.findtext("link") or "").strip(),
             "description": clean_text(it.findtext("description")),
             "date": date,
@@ -226,16 +239,26 @@ def is_rumor(text):
     return any(w in low for w in RUMOR_WORDS)
 
 
+def is_duplicate(title, recent_titles):
+    """Та же новость, уже присланная из другого источника (похожий заголовок)."""
+    words = set(re.findall(r"\w+", title.lower()))
+    for old_title in recent_titles:
+        old_words = set(re.findall(r"\w+", old_title.lower()))
+        if words and old_words and len(words & old_words) / len(words | old_words) >= 0.6:
+            return True
+    return False
+
+
 def make_text(item, source):
     rumor = is_rumor(f"{item['title']} {item['description']}")
     head = "🔄 СЛУХИ" if rumor else "⚡ НОВОСТЬ"
     parts = [f"{head}: {item['title']}"]
     desc = item["description"]
-    if desc and desc != item["title"]:
+    if desc and not desc.startswith(item["title"]):
         parts.append(desc[:300] + ("…" if len(desc) > 300 else ""))
     if rumor:
         parts.append("Информация неподтверждённая.")
-    parts.append(f"Источник: {source}\n{item['link']}")
+    parts.append(f"Источник: {item.get('source') or source}\n{item['link']}")
     return "\n\n".join(parts)
 
 
@@ -246,13 +269,18 @@ def collect():
     seen = set(seen_list)
     now = datetime.datetime.now(datetime.timezone.utc)
     sent = 0
-    for source, url in FEEDS:
+    titles = drafts.get("_titles", [])
+    for source, url, use_og in FEEDS:
+        r = None
         try:
             r = requests.get(url, timeout=30, headers=HEADERS)
             r.raise_for_status()
             items = parse_feed(r.content)
         except Exception as e:
             print(f"Лента {source}: ошибка {e}")
+            if r is not None:
+                head = re.sub(r"\s+", " ", r.text[:300])
+                print(f"  ответ сайта: код {r.status_code}, тип {r.headers.get('content-type')}, начало: {head}")
             continue
         matched = 0
         for item in items:
@@ -266,17 +294,23 @@ def collect():
                 seen.add(key)
                 seen_list.append(key)
                 continue
+            if is_duplicate(item["title"], titles):
+                seen.add(key)
+                seen_list.append(key)
+                continue
             matched += 1
             if sent >= MAX_PER_RUN:
                 continue  # дождётся следующего запуска
-            photo = item["image"] or find_og_image(item["link"])
+            photo = item["image"] or (find_og_image(item["link"]) if use_og else None)
             send_draft(make_text(item, source), photo)
             seen.add(key)
             seen_list.append(key)
+            titles.append(item["title"])
             sent += 1
         print(f"Лента {source}: записей {len(items)}, про NAVI {matched}")
     drafts = load_drafts()  # send_draft мог изменить файл
     drafts["_seen"] = seen_list[-1000:]
+    drafts["_titles"] = titles[-100:]
     save_drafts(drafts)
 
 
