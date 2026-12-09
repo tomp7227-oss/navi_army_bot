@@ -6,12 +6,16 @@
     pip install requests
     BOT_TOKEN=... OWNER_ID=... python bot.py
 """
+import datetime
+import email.utils
 import html
 import json
 import os
+import re
 import sys
 import time
 import uuid
+import xml.etree.ElementTree as ET
 
 import requests
 
@@ -23,6 +27,17 @@ API = f"https://api.telegram.org/bot{TOKEN}"
 SIGNATURE = '🟡 <a href="https://t.me/naviultras">NAVI ULTRAS | Сатира</a>'
 DRAFTS_FILE = "drafts.json"
 CAPTION_LIMIT = 1024
+
+# ---- Источники новостей (RSS). Сюда можно добавлять новые ленты. ----
+FEEDS = [
+    ("Sports.ru Кибер", "https://cyber.sports.ru/rss/topnews.xml"),
+]
+NAVI_RE = re.compile(r"\b(navi|нави)\b|natus vincere|натус винсере", re.IGNORECASE)
+RUMOR_WORDS = ["слух", "инсайд", "может перейти", "может покинуть", "может уйти",
+               "интересуется", "интересовал", "близок к", "по информации", "ведёт переговоры",
+               "ведет переговоры", "рассматривает"]
+MAX_AGE_HOURS = 48   # старше этого возраста новости не берём
+MAX_PER_RUN = 3      # не больше столько черновиков за один запуск
 
 
 def api(method, **params):
@@ -75,9 +90,18 @@ def send_draft(text, photo=None):
         {"text": "✅ Одобрить", "callback_data": f"ok:{draft_id}"},
         {"text": "❌ Отклонить", "callback_data": f"no:{draft_id}"},
     ]]}
-    ids = send_post(OWNER_ID, build_post(text), photo, markup)
+    post = build_post(text)
+    try:
+        ids = send_post(OWNER_ID, post, photo, markup)
+    except Exception as e:
+        if not photo:
+            raise
+        print("Фото не отправилось, шлю без фото:", e)
+        photo = None
+        ids = send_post(OWNER_ID, post, None, markup)
     drafts = load_drafts()
     drafts[draft_id]["owner_msgs"] = ids
+    drafts[draft_id]["photo"] = photo
     save_drafts(drafts)
     return draft_id
 
@@ -142,6 +166,120 @@ def handle_message(msg):
         send_draft("Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».")
 
 
+# ======================= Сбор новостей =======================
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; NaviUltrasBot/1.0)"}
+
+
+def clean_text(raw):
+    text = re.sub(r"<[^>]+>", " ", html.unescape(raw or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_feed(xml_bytes):
+    """Разбирает RSS и возвращает список записей."""
+    root = ET.fromstring(xml_bytes)
+    items = []
+    for it in root.iter("item"):
+        image = None
+        enc = it.find("enclosure")
+        if enc is not None and enc.get("url"):
+            if enc.get("type", "").startswith("image") or re.search(r"\.(jpe?g|png|webp)", enc.get("url"), re.I):
+                image = enc.get("url")
+        for el in it:
+            if (el.tag.endswith("}content") or el.tag.endswith("}thumbnail")) and el.get("url"):
+                image = image or el.get("url")
+        date = None
+        if it.findtext("pubDate"):
+            try:
+                date = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
+                if date.tzinfo is None:
+                    date = date.replace(tzinfo=datetime.timezone.utc)
+            except Exception:
+                date = None
+        items.append({
+            "title": clean_text(it.findtext("title")),
+            "link": (it.findtext("link") or "").strip(),
+            "description": clean_text(it.findtext("description")),
+            "date": date,
+            "image": image,
+        })
+    return items
+
+
+def find_og_image(url):
+    """Если в ленте нет картинки, пробуем взять её со страницы новости."""
+    try:
+        page = requests.get(url, timeout=20, headers=HEADERS).text[:200000]
+    except Exception:
+        return None
+    for pattern in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+                    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']'):
+        m = re.search(pattern, page, re.I)
+        if m:
+            return html.unescape(m.group(1))
+    return None
+
+
+def is_rumor(text):
+    low = text.lower()
+    return any(w in low for w in RUMOR_WORDS)
+
+
+def make_text(item, source):
+    rumor = is_rumor(f"{item['title']} {item['description']}")
+    head = "🔄 СЛУХИ" if rumor else "⚡ НОВОСТЬ"
+    parts = [f"{head}: {item['title']}"]
+    desc = item["description"]
+    if desc and desc != item["title"]:
+        parts.append(desc[:300] + ("…" if len(desc) > 300 else ""))
+    if rumor:
+        parts.append("Информация неподтверждённая.")
+    parts.append(f"Источник: {source}\n{item['link']}")
+    return "\n\n".join(parts)
+
+
+def collect():
+    """Ищет в лентах новости про NAVI и присылает их владельцу черновиками."""
+    drafts = load_drafts()
+    seen_list = drafts.get("_seen", [])
+    seen = set(seen_list)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    sent = 0
+    for source, url in FEEDS:
+        try:
+            r = requests.get(url, timeout=30, headers=HEADERS)
+            r.raise_for_status()
+            items = parse_feed(r.content)
+        except Exception as e:
+            print(f"Лента {source}: ошибка {e}")
+            continue
+        matched = 0
+        for item in items:
+            key = item["link"] or item["title"]
+            if not key or key in seen:
+                continue
+            about_navi = NAVI_RE.search(f"{item['title']} {item['description']}")
+            fresh = (item["date"] is None or
+                     now - item["date"] < datetime.timedelta(hours=MAX_AGE_HOURS))
+            if not (about_navi and fresh):
+                seen.add(key)
+                seen_list.append(key)
+                continue
+            matched += 1
+            if sent >= MAX_PER_RUN:
+                continue  # дождётся следующего запуска
+            photo = item["image"] or find_og_image(item["link"])
+            send_draft(make_text(item, source), photo)
+            seen.add(key)
+            seen_list.append(key)
+            sent += 1
+        print(f"Лента {source}: записей {len(items)}, про NAVI {matched}")
+    drafts = load_drafts()  # send_draft мог изменить файл
+    drafts["_seen"] = seen_list[-1000:]
+    save_drafts(drafts)
+
+
 def run_once():
     """Один проход (для GitHub Actions): обработать накопившиеся нажатия и сообщения."""
     offset = load_drafts().get("_offset")
@@ -155,6 +293,11 @@ def run_once():
                 handle_message(upd["message"])
         except Exception as e:  # одна ошибка не должна ломать остальные обновления
             print("Ошибка:", e)
+    if OWNER_ID:
+        try:
+            collect()
+        except Exception as e:
+            print("Ошибка сбора новостей:", e)
     drafts = load_drafts()
     if updates:
         drafts["_offset"] = updates[-1]["update_id"] + 1
