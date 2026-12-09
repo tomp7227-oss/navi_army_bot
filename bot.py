@@ -43,6 +43,7 @@ RUMOR_WORDS = ["слух", "инсайд", "может перейти", "мож�
 SPAM_WORDS = ["прогноз", "кэф", "коэффициент", "ставк", "букмек", "betting", "olimp", "1xbet", "фрибет"]
 MAX_AGE_HOURS = 48   # старше этого возраста новости не берём
 MAX_PER_RUN = 3      # не больше столько черновиков за один запуск
+COLLECT_EVERY_MIN = 8  # искать новости не чаще раза в столько минут (кнопки проверяются при каждом запуске)
 
 
 def api(method, **params):
@@ -334,6 +335,14 @@ def collect():
     seen = set(seen_list)
     titles = drafts.get("_titles2", [])
     now = datetime.datetime.now(datetime.timezone.utc)
+    last = drafts.get("_last_collect")
+    if last:
+        try:
+            age = (now - datetime.datetime.fromisoformat(last)).total_seconds()
+            if age < COLLECT_EVERY_MIN * 60:
+                return  # новости искали совсем недавно
+        except ValueError:
+            pass
     sent = 0
     for source, url in FEEDS:
         r = None
@@ -384,6 +393,7 @@ def collect():
     drafts = load_drafts()  # send_draft мог изменить файл
     drafts["_seen2"] = seen_list[-1000:]
     drafts["_titles2"] = titles[-100:]
+    drafts["_last_collect"] = now.isoformat()
     save_drafts(drafts)
 
 
