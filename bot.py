@@ -55,11 +55,14 @@ def send_post(chat_id, post, photo=None, markup=None):
     base = {"chat_id": chat_id, "parse_mode": "HTML"}
     if markup:
         base["reply_markup"] = markup
+    ids = []
     if photo and len(post) <= CAPTION_LIMIT:
-        return api("sendPhoto", photo=photo, caption=post, **base)
+        ids.append(api("sendPhoto", photo=photo, caption=post, **base)["message_id"])
+        return ids
     if photo:
-        api("sendPhoto", chat_id=chat_id, photo=photo)
-    return api("sendMessage", text=post, disable_web_page_preview=True, **base)
+        ids.append(api("sendPhoto", chat_id=chat_id, photo=photo)["message_id"])
+    ids.append(api("sendMessage", text=post, disable_web_page_preview=True, **base)["message_id"])
+    return ids
 
 
 def send_draft(text, photo=None):
@@ -72,7 +75,10 @@ def send_draft(text, photo=None):
         {"text": "✅ Одобрить", "callback_data": f"ok:{draft_id}"},
         {"text": "❌ Отклонить", "callback_data": f"no:{draft_id}"},
     ]]}
-    send_post(OWNER_ID, build_post(text), photo, markup)
+    ids = send_post(OWNER_ID, build_post(text), photo, markup)
+    drafts = load_drafts()
+    drafts[draft_id]["owner_msgs"] = ids
+    save_drafts(drafts)
     return draft_id
 
 
@@ -83,29 +89,47 @@ def set_status_button(cb, label):
         reply_markup={"inline_keyboard": [[{"text": label, "callback_data": "done"}]]})
 
 
+def safe_answer(cb, text=None):
+    """Ответ на нажатие кнопки. Ошибки игнорируем: пост уже обработан."""
+    try:
+        params = {"callback_query_id": cb["id"]}
+        if text:
+            params["text"] = text
+        api("answerCallbackQuery", **params)
+    except Exception as e:
+        print("answerCallbackQuery:", e)
+
+
 def handle_callback(cb):
     if cb["from"]["id"] != OWNER_ID:
-        api("answerCallbackQuery", callback_query_id=cb["id"], text="Нет доступа")
+        safe_answer(cb, "Нет доступа")
         return
     action, _, draft_id = cb["data"].partition(":")
     if action == "done":
-        api("answerCallbackQuery", callback_query_id=cb["id"])
+        safe_answer(cb)
         return
     drafts = load_drafts()
     draft = drafts.get(draft_id)
     if not draft or draft["status"] != "pending":
-        api("answerCallbackQuery", callback_query_id=cb["id"], text="Уже обработано")
+        safe_answer(cb, "Уже обработано")
         return
+    chat_id = cb["message"]["chat"]["id"]
     if action == "ok":
         send_post(CHANNEL, build_post(draft["text"]), draft["photo"])
         draft["status"] = "published"
-        label = "✅ Опубликовано"
+        save_drafts(drafts)
+        set_status_button(cb, "✅ Опубликовано")
+        safe_answer(cb, "Опубликовано")
     else:
         draft["status"] = "rejected"
-        label = "❌ Отклонено"
-    save_drafts(drafts)
-    set_status_button(cb, label)
-    api("answerCallbackQuery", callback_query_id=cb["id"], text=label)
+        save_drafts(drafts)
+        # удаляем черновик из чата с ботом
+        for message_id in draft.get("owner_msgs") or [cb["message"]["message_id"]]:
+            try:
+                api("deleteMessage", chat_id=chat_id, message_id=message_id)
+            except Exception as e:
+                print("deleteMessage:", e)
+        safe_answer(cb, "Отклонено")
 
 
 def handle_message(msg):
