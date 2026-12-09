@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import uuid
@@ -29,15 +30,17 @@ DRAFTS_FILE = "drafts.json"
 CAPTION_LIMIT = 1024
 
 # ---- Источники новостей (RSS). Сюда можно добавлять новые ленты. ----
-# (название, адрес, брать ли картинку со страницы новости)
+# (название, адрес)
 FEEDS = [
-    ("Sports.ru Кибер", "https://cyber.sports.ru/rss/topnews.xml", True),
-    ("Google Новости", "https://news.google.com/rss/search?q=NAVI+CS2+when%3A2d&hl=ru&gl=RU&ceid=RU%3Aru", False),
+    ("Sports.ru Кибер", "https://cyber.sports.ru/rss/topnews.xml"),
+    ("Google Новости", "https://news.google.com/rss/search?q=NAVI+CS2+when%3A2d&hl=ru&gl=RU&ceid=RU%3Aru"),
 ]
 NAVI_RE = re.compile(r"\b(navi|нави)\b|natus vincere|натус винсере", re.IGNORECASE)
 RUMOR_WORDS = ["слух", "инсайд", "может перейти", "может покинуть", "может уйти",
                "интересуется", "интересовал", "близок к", "по информации", "ведёт переговоры",
                "ведет переговоры", "рассматривает"]
+# Прогнозы на ставки и реклама букмекеров нам не нужны
+SPAM_WORDS = ["прогноз", "кэф", "коэффициент", "ставк", "букмек", "betting", "olimp", "1xbet", "фрибет"]
 MAX_AGE_HOURS = 48   # старше этого возраста новости не берём
 MAX_PER_RUN = 3      # не больше столько черновиков за один запуск
 
@@ -63,8 +66,8 @@ def save_drafts(drafts):
 
 
 def build_post(text):
-    """Текст поста + подпись со ссылкой на канал."""
-    return f"{html.escape(text)}\n\n{SIGNATURE}"
+    """Текст поста (уже в HTML) + подпись со ссылкой на канал."""
+    return f"{text}\n\n{SIGNATURE}"
 
 
 def send_post(chat_id, post, photo=None, markup=None):
@@ -165,7 +168,7 @@ def handle_message(msg):
         api("sendMessage", chat_id=msg["chat"]["id"],
             text=f"Твой ID: {user_id}\nВпиши его в настройку OWNER_ID и перезапусти бота.")
     elif text.startswith("/test") and user_id == OWNER_ID:
-        send_draft("Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».")
+        send_draft(html.escape("Тестовый пост: проверка кнопок «Одобрить» и «Отклонить»."))
 
 
 # ======================= Сбор новостей =======================
@@ -220,18 +223,69 @@ def parse_feed(xml_bytes):
     return items
 
 
-def find_og_image(url):
-    """Если в ленте нет картинки, пробуем взять её со страницы новости."""
+def resolve_url(link):
+    """Ссылки Google Новостей — переадресации; получаем адрес настоящей статьи."""
+    if "news.google.com" not in link:
+        return link
     try:
-        page = requests.get(url, timeout=20, headers=HEADERS).text[:200000]
-    except Exception:
+        from googlenewsdecoder import gnewsdecoder
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "googlenewsdecoder"], check=False)
+        try:
+            from googlenewsdecoder import gnewsdecoder
+        except ImportError:
+            return None
+    try:
+        res = gnewsdecoder(link, interval=1)
+        if res.get("status") and res.get("decoded_url"):
+            return res["decoded_url"]
+    except Exception as e:
+        print("Не удалось получить адрес статьи:", e)
+    return None
+
+
+def paragraphs(fragment):
+    found = re.findall(r"<p[^>]*>(.*?)</p>", fragment, re.S | re.I)
+    return [clean_text(x) for x in found if clean_text(x)]
+
+
+def fetch_article(url):
+    """Открывает статью и достаёт вводный абзац, цитаты и картинку."""
+    try:
+        r = requests.get(url, timeout=20, headers=HEADERS)
+        r.raise_for_status()
+        page = r.text
+    except Exception as e:
+        print("Статья не открылась:", e)
         return None
+    image = None
     for pattern in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
                     r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']'):
         m = re.search(pattern, page, re.I)
         if m:
-            return html.unescape(m.group(1))
-    return None
+            image = html.unescape(m.group(1))
+            break
+    paras = paragraphs(page)
+    lead = next((p for p in paras if len(p) > 80 and "cookie" not in p.lower()), "")
+    quotes = []
+    for block in re.findall(r"<blockquote[^>]*>(.*?)</blockquote>", page, re.S | re.I):
+        inner = paragraphs(block) or [clean_text(block)]
+        quotes += [q for q in inner if len(q) >= 30]
+    if not quotes:  # цитаты в кавычках внутри обычных абзацев
+        for p in paras:
+            quotes += re.findall(r"«([^»]{40,400})»", p)
+    return {"lead": lead, "quotes": quotes[:2], "image": image}
+
+
+def trim(text, limit):
+    """Обрезает текст по границе предложения или слова, добавляя «…»."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end > limit * 0.5:
+        return cut[:end + 1]
+    return cut.rsplit(" ", 1)[0] + "…"
 
 
 def is_rumor(text):
@@ -249,28 +303,39 @@ def is_duplicate(title, recent_titles):
     return False
 
 
-def make_text(item, source):
+def make_text(item, source, article, url):
+    """Собирает пост в формате HTML: заголовок, суть, цитаты, источник."""
+    esc = html.escape
     rumor = is_rumor(f"{item['title']} {item['description']}")
     head = "🔄 СЛУХИ" if rumor else "⚡ НОВОСТЬ"
-    parts = [f"{head}: {item['title']}"]
-    desc = item["description"]
-    if desc and not desc.startswith(item["title"]):
-        parts.append(desc[:300] + ("…" if len(desc) > 300 else ""))
+    parts = [f"<b>{head}: {esc(item['title'])}</b>"]
+    lead = (article or {}).get("lead") or item["description"]
+    quotes = (article or {}).get("quotes") or []
+    if lead and not lead.startswith(item["title"]):
+        parts.append(esc(trim(lead, 250)))
+    budget = 450
+    for q in quotes:
+        if budget < 80:
+            break
+        q = trim(q, budget)
+        parts.append(f"💬 «{esc(q)}»")
+        budget -= len(q)
     if rumor:
-        parts.append("Информация неподтверждённая.")
-    parts.append(f"Источник: {item.get('source') or source}\n{item['link']}")
+        parts.append("<i>Информация неподтверждённая.</i>")
+    name = item.get("source") or source
+    parts.append(f'Источник: <a href="{esc(url, quote=True)}">{esc(name)}</a>')
     return "\n\n".join(parts)
 
 
 def collect():
     """Ищет в лентах новости про NAVI и присылает их владельцу черновиками."""
     drafts = load_drafts()
-    seen_list = drafts.get("_seen", [])
+    seen_list = drafts.get("_seen2", [])
     seen = set(seen_list)
+    titles = drafts.get("_titles2", [])
     now = datetime.datetime.now(datetime.timezone.utc)
     sent = 0
-    titles = drafts.get("_titles", [])
-    for source, url, use_og in FEEDS:
+    for source, url in FEEDS:
         r = None
         try:
             r = requests.get(url, timeout=30, headers=HEADERS)
@@ -287,30 +352,38 @@ def collect():
             key = item["link"] or item["title"]
             if not key or key in seen:
                 continue
-            about_navi = NAVI_RE.search(f"{item['title']} {item['description']}")
+            full = f"{item['title']} {item['description']} {item.get('source', '')}"
+            about_navi = NAVI_RE.search(full)
+            spam = any(w in full.lower() for w in SPAM_WORDS)
             fresh = (item["date"] is None or
                      now - item["date"] < datetime.timedelta(hours=MAX_AGE_HOURS))
-            if not (about_navi and fresh):
-                seen.add(key)
-                seen_list.append(key)
-                continue
-            if is_duplicate(item["title"], titles):
+            if not (about_navi and fresh) or spam or is_duplicate(item["title"], titles):
                 seen.add(key)
                 seen_list.append(key)
                 continue
             matched += 1
             if sent >= MAX_PER_RUN:
                 continue  # дождётся следующего запуска
-            photo = item["image"] or (find_og_image(item["link"]) if use_og else None)
-            send_draft(make_text(item, source), photo)
+            real_url = resolve_url(item["link"])
+            article = fetch_article(real_url) if real_url else None
+            has_text = (article and (article["lead"] or article["quotes"])) or (
+                item["description"] and not item["description"].startswith(item["title"]))
+            if not (real_url and has_text):
+                print("Пропущено (не удалось прочитать статью):", item["title"])
+                seen.add(key)
+                seen_list.append(key)
+                continue
+            photo = item["image"] or (article or {}).get("image")
+            text = make_text(item, source, article, real_url or item["link"])
+            send_draft(text, photo)
             seen.add(key)
             seen_list.append(key)
             titles.append(item["title"])
             sent += 1
         print(f"Лента {source}: записей {len(items)}, про NAVI {matched}")
     drafts = load_drafts()  # send_draft мог изменить файл
-    drafts["_seen"] = seen_list[-1000:]
-    drafts["_titles"] = titles[-100:]
+    drafts["_seen2"] = seen_list[-1000:]
+    drafts["_titles2"] = titles[-100:]
     save_drafts(drafts)
 
 
