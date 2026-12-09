@@ -4,5 +4,13 @@
     "photo": null,
     "status": "pending"
   },
-  "_offset": 829923524
+  "_offset": 829923528,
+  "c456e2bc": {
+    "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
+    "photo": null,
+    "status": "pending",
+    "owner_msgs": [
+      6
+    ]
+  }
 }
