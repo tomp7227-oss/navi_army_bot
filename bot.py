@@ -40,6 +40,9 @@ NAVI_RE = re.compile(r"\b(navi|нави)\b|natus vincere|натус винсер
 RUMOR_WORDS = ["слух", "инсайд", "может перейти", "может покинуть", "может уйти",
                "интересуется", "интересовал", "близок к", "по информации", "ведёт переговоры",
                "ведет переговоры", "рассматривает"]
+# У NAVI есть составы и по другим играм, а канал только про CS
+OTHER_GAMES_RE = re.compile(r"dota|дота|valorant|валорант|league of legends|pubg|apex|fortnite|mobile legends|rainbow six", re.I)
+CS_RE = re.compile(r"\bcs2?\b|cs:go|counter-strike|контр-?страйк|hltv|/cs/|/counter-strike", re.I)
 # Прогнозы на ставки и реклама букмекеров нам не нужны
 SPAM_WORDS = ["прогноз", "кэф", "коэффициент", "ставк", "букмек", "betting", "olimp", "1xbet", "фрибет"]
 MAX_AGE_HOURS = 48   # старше этого возраста новости не берём
@@ -268,6 +271,15 @@ def paragraphs(fragment):
     return [clean_text(x) for x in found if clean_text(x)]
 
 
+def is_real_paragraph(p):
+    """Отсекает меню и обрывки интерфейса: у настоящего абзаца есть знаки препинания и мало слов с заглавной буквы."""
+    words = p.split()
+    if len(p) < 60 or len(words) < 8 or "cookie" in p.lower():
+        return False
+    caps = sum(1 for w in words if w[:1].isupper())
+    return caps / len(words) < 0.5 and bool(re.search(r"[.!?»”\"]", p))
+
+
 def fetch_article(url):
     """Открывает статью и достаёт вводный абзац, цитаты и картинку."""
     try:
@@ -285,7 +297,7 @@ def fetch_article(url):
             image = html.unescape(m.group(1))
             break
     paras = paragraphs(page)
-    lead = next((p for p in paras if len(p) > 80 and "cookie" not in p.lower()), "")
+    lead = next((p for p in paras if is_real_paragraph(p)), "")
     quotes = []
     for block in re.findall(r"<blockquote[^>]*>(.*?)</blockquote>", page, re.S | re.I):
         inner = paragraphs(block) or [clean_text(block)]
@@ -293,7 +305,7 @@ def fetch_article(url):
     if not quotes:  # цитаты в кавычках внутри обычных абзацев
         for p in paras:
             quotes += re.findall(r"«([^»]{40,400})»", p)
-    text = " ".join(p for p in paras if len(p) > 40 and "cookie" not in p.lower())[:6000]
+    text = " ".join(p for p in paras if is_real_paragraph(p))[:6000]
     return {"lead": lead, "quotes": quotes[:2], "image": image, "text": text}
 
 
@@ -356,7 +368,7 @@ AI_PROMPT = """Ты редактор русскоязычного телегра
 2. Ники игроков, названия команд и турниров оставляй в написании оригинала (латиницей), не переводи и не склоняй их в латинице. Числа и счёт переноси точно.
 3. Пиши по-русски, коротко и ясно, без оценок и эмоций.
 4. kind = "rumor", если в тексте сказано, что информация неподтверждённая, это слух, инсайд или "может перейти"; иначе "news".
-5. about_navi = true, только если новость действительно про команду NAVI, её игроков или тренера.
+5. about_navi = true, только если новость про состав NAVI по Counter-Strike 2, его игроков или тренера. Если новость про другую игру (Dota 2, Valorant и т.д.) или про другую команду, то about_navi = false.
 6. quote — самая интересная прямая речь человека из текста, если она есть. QUOTE_RULE
 Ответь только JSON без пояснений:
 {"about_navi": true, "kind": "news", "headline": "до 90 символов", "summary": "1-3 предложения, до 300 символов", "quote": "до 300 символов или пустая строка", "quote_author": "кто сказал, или пустая строка"}
@@ -525,7 +537,9 @@ def collect():
             if not key or key in seen:
                 continue
             full = f"{item['title']} {item['description']} {item.get('source', '')}"
-            about_navi = NAVI_RE.search(full)
+            other_game = (OTHER_GAMES_RE.search(f"{full} {item['link']}")
+                          and not CS_RE.search(f"{full} {item['link']}"))
+            about_navi = NAVI_RE.search(full) and not other_game
             spam = any(w in full.lower() for w in SPAM_WORDS)
             fresh = (item["date"] is None or
                      now - item["date"] < datetime.timedelta(hours=MAX_AGE_HOURS))
