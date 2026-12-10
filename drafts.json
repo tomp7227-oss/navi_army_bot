@@ -4,7 +4,7 @@
     "photo": null,
     "status": "rejected"
   },
-  "_offset": 829923545,
+  "_offset": 829923546,
   "c456e2bc": {
     "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
     "photo": null,
@@ -454,6 +454,14 @@
     "status": "pending",
     "owner_msgs": [
       34
+    ]
+  },
+  "14aa9426": {
+    "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
+    "photo": null,
+    "status": "pending",
+    "owner_msgs": [
+      36
     ]
   }
 }
