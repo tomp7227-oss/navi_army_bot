@@ -48,7 +48,7 @@ MAX_PER_RUN = 3      # не больше столько черновиков з�
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # Если у одной модели закончился лимит, пробуем следующую. Список можно задать переменной GEMINI_MODELS.
 GEMINI_MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODELS", "gemini-2.5-flash-lite,gemini-2.5-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
+    "GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.5-flash").split(",") if m.strip()]
 AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "30"))  # не больше столько обращений к ИИ в сутки
 COLLECT_EVERY_MIN = 8  # искать новости не чаще раза в столько минут (кнопки проверяются при каждом запуске)
 
@@ -361,30 +361,30 @@ def is_russian(text):
     return cyr > lat
 
 
-def ask_gemini(prompt):
-    """Возвращает (текст ответа, None) или (None, причина). При сбое пробует следующую модель."""
-    last_error = "нет моделей"
-    for model in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        body = {"contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+DEAD_MODELS = set()  # модели, которые ответили «не найдена» (404): больше их не пробуем
+
+
+def ask_gemini(prompt, model):
+    """Один запрос к одной модели. Возвращает текст ответа или None."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+    try:
+        r = requests.post(url, json=body, headers={"x-goog-api-key": GEMINI_KEY}, timeout=60)
+    except Exception as e:
+        print(f"Gemini: {model}: {e}")
+        return None
+    if r.status_code == 200:
         try:
-            r = requests.post(url, json=body, headers={"x-goog-api-key": GEMINI_KEY}, timeout=60)
-        except Exception as e:
-            last_error = f"{model}: {e}"
-            print("Gemini:", last_error)
-            continue
-        if r.status_code == 200:
-            try:
-                parts = r.json()["candidates"][0]["content"]["parts"]
-                return "".join(p.get("text", "") for p in parts if not p.get("thought")), None
-            except (KeyError, IndexError, ValueError):
-                last_error = f"{model}: пустой ответ"
-                print("Gemini:", last_error)
-                continue
-        last_error = f"{model}: код {r.status_code} {r.text[:200]}"
-        print("Gemini:", last_error)
-    return None, last_error
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        except (KeyError, IndexError, ValueError):
+            print(f"Gemini: {model}: пустой ответ")
+            return None
+    print(f"Gemini: {model}: код {r.status_code} {r.text[:200]}")
+    if r.status_code == 404:
+        DEAD_MODELS.add(model)
+    return None
 
 
 def norm(text):
@@ -428,23 +428,38 @@ def verify_ai(data, source_text, russian):
     return "ok", res
 
 
-def ai_rewrite(item, body, russian):
-    """Возвращает (статус, данные). Статус: ok / invalid / unavailable."""
+def ai_rewrite(item, body, russian, source):
+    """Возвращает (статус, данные). Статус: ok / invalid / unavailable.
+    Если ответ модели не прошёл проверку, пробуем вторую модель."""
     rule = ("Скопируй её ДОСЛОВНО из текста, без изменений." if russian
             else "Переведи её на русский, сохранив смысл.")
     prompt = (AI_PROMPT.replace("QUOTE_RULE", rule)
               + f"\nЗаголовок: {item['title']}\nИсточник: {item.get('source', '')}\nТекст: {body[:6000]}\n")
-    raw, err = ask_gemini(prompt)
-    if raw is None:
-        return "unavailable", None
-    try:
-        cleaned = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
-        data = json.loads(cleaned)
-    except ValueError:
-        print("ИИ: ответ не похож на JSON")
-        return "invalid", None
-    time.sleep(2)  # бесплатный тариф ограничивает число запросов в минуту
-    return verify_ai(data, f"{item['title']} {body}", russian)
+    allowed = f"{item['title']} {body} {item.get('source', '')} {source}"
+    got_answer, checked = False, 0
+    for model in GEMINI_MODELS:
+        if model in DEAD_MODELS:
+            continue
+        raw = ask_gemini(prompt, model)
+        if raw is None:
+            continue
+        got_answer = True
+        try:
+            cleaned = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
+            data = json.loads(cleaned)
+        except ValueError:
+            print(f"ИИ ({model}): ответ не похож на JSON")
+            continue
+        status, res = verify_ai(data, allowed, russian)
+        if status == "ok":
+            return "ok", res
+        if isinstance(data, dict):
+            print(f"  ответ ИИ ({model}):", str(data.get("headline"))[:100], "|", str(data.get("summary"))[:200])
+        checked += 1
+        if checked >= 2:
+            break
+        time.sleep(2)  # бесплатный тариф ограничивает число запросов в минуту
+    return ("invalid" if got_answer else "unavailable"), None
 
 
 def make_text_ai(res, item, source, url):
@@ -493,6 +508,8 @@ def collect():
             if r is not None:
                 head = re.sub(r"\s+", " ", r.text[:300])
                 print(f"  ответ сайта: код {r.status_code}, тип {r.headers.get('content-type')}, начало: {head}")
+                if "bot-checker" in head or "captcha" in head.lower():
+                    print("  сайт показал проверку на робота, эту ленту пропускаю")
             continue
         matched = 0
         for item in items:
@@ -526,7 +543,8 @@ def collect():
             status, result = None, None
             if GEMINI_KEY and not ai_blocked and ai_used < AI_DAILY_LIMIT and len(body) > 120:
                 ai_used += 1
-                status, result = ai_rewrite(item, body, russian)
+                print(f"ИИ: читаю «{item['title']}» (текст {len(body)} симв.)")
+                status, result = ai_rewrite(item, body, russian, source)
                 if status == "unavailable":
                     ai_blocked = True
             if status == "ok":
