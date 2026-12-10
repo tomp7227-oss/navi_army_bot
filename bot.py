@@ -175,6 +175,14 @@ def handle_message(msg):
     if text.startswith("/start"):
         api("sendMessage", chat_id=msg["chat"]["id"],
             text=f"Твой ID: {user_id}\nВпиши его в настройку OWNER_ID и перезапусти бота.")
+    elif text.startswith("/reset") and user_id == OWNER_ID:
+        # забыть, какие новости уже просмотрены: бот заново разберёт новости за последние 48 часов
+        drafts = load_drafts()
+        for key in ("_seen2", "_titles2", "_last_collect"):
+            drafts.pop(key, None)
+        save_drafts(drafts)
+        api("sendMessage", chat_id=msg["chat"]["id"],
+            text="Готово. В ближайшие минуты бот заново просмотрит новости за последние 48 часов.")
     elif text.startswith("/test") and user_id == OWNER_ID:
         send_draft(html.escape("Тестовый пост: проверка кнопок «Одобрить» и «Отклонить»."))
 
