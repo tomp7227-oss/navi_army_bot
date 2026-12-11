@@ -2,8 +2,8 @@ name: bot
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # каждые ~10 минут (GitHub может задерживать запуск)
-  workflow_dispatch:          # ручной запуск кнопкой
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
 
 concurrency:
   group: bot
@@ -25,6 +25,8 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           OWNER_ID: ${{ secrets.OWNER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}   # новая строка
       - name: Save state
         run: |
           git config user.name "bot"
