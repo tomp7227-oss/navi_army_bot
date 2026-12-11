@@ -333,7 +333,7 @@
   },
   "_ai": {
     "date": "2026-12-11",
-    "n": 2
+    "n": 3
   },
   "_seen2": [
     "https://www.hltv.org/news/46117/short-news-week-47",
@@ -430,8 +430,19 @@
     "https://cyber.sports.ru/games/1117465432-tanczy-monstrov-i-perestrelki-v-trejlere-atomic-heart-the-cube.html",
     "https://cyber.sports.ru/dota2/1117465501-dota-luchshe-chem-cs-yan-nepomnyashhij-pozdravil-19-letnego-zhavoxira-.html",
     "https://cyber.sports.ru/betting/1117465488-1-12-daet-betboom-na-vyxod-vitality-v-polufinal-mejdzhora-v-singapure-.html",
-    "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQkI4TllESDB3N2JOQjJIYWRpVHVPR0dnSEtMOW5HTFBpaFExRWpfZ0ZiNHp2WGZwU19iMlRxQ1lWVTRqZEwyNEtLUy1pS01rV1lfM0xoeGJ6c2Zqb1B0MjVKVkdvM0Y2eUl0SDRjOVpqNG41VTVHVnVQVVJUMUh6aUVR?oc=5"
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQkI4TllESDB3N2JOQjJIYWRpVHVPR0dnSEtMOW5HTFBpaFExRWpfZ0ZiNHp2WGZwU19iMlRxQ1lWVTRqZEwyNEtLUy1pS01rV1lfM0xoeGJ6c2Zqb1B0MjVKVkdvM0Y2eUl0SDRjOVpqNG41VTVHVnVQVVJUMUh6aUVR?oc=5",
+    "https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html"
   ],
-  "_titles2": [],
-  "_last_collect": "2026-12-11T07:10:52.956625+00:00"
+  "_titles2": [
+    "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM"
+  ],
+  "_last_collect": "2026-12-11T07:18:59.064326+00:00",
+  "b95dbc8c": {
+    "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
+    "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
+    "status": "pending",
+    "owner_msgs": [
+      41
+    ]
+  }
 }
