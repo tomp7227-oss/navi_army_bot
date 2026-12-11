@@ -53,6 +53,7 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.5-flash").split(",") if m.strip()]
 AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "30"))  # не больше столько обращений к ИИ в сутки
+USE_PHOTOS = False   # False: посты без картинок (у картинок с сайтов бывают водяные знаки)
 COLLECT_EVERY_MIN = 8  # искать новости не чаще раза в столько минут (кнопки проверяются при каждом запуске)
 
 
@@ -560,7 +561,7 @@ def collect():
                 seen.add(key)
                 seen_list.append(key)
                 continue
-            photo = item["image"] or (article or {}).get("image")
+            photo = (item["image"] or (article or {}).get("image")) if USE_PHOTOS else None
             russian = is_russian(f"{item['title']} {body}")
             status, result = None, None
             if GEMINI_KEY and not ai_blocked and ai_used < AI_DAILY_LIMIT and len(body) > 120:
