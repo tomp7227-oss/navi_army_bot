@@ -17,6 +17,7 @@ import sys
 import time
 import uuid
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -53,6 +54,13 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODELS = [m.strip() for m in os.environ.get(
     "GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.5-flash").split(",") if m.strip()]
 AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "30"))  # не больше столько обращений к ИИ в сутки
+# ---- Матчи NAVI (данные PandaScore). Токен хранится в секретах GitHub. ----
+PANDA_TOKEN = os.environ.get("PANDASCORE_TOKEN", "").strip()
+PANDA_API = "https://api.pandascore.co"
+LOCAL_TZ_NAME = "Europe/Kyiv"      # время в постах показываем по Киеву
+ANNOUNCE_BEFORE_MIN = 90           # анонс матча за столько минут до начала
+RESULT_MAX_AGE_H = 8               # итог публикуем, если матч закончился не позже, чем столько часов назад
+MATCHES_EVERY_MIN = 15             # опрашивать PandaScore не чаще раза в столько минут
 USE_PHOTOS = False   # False: посты без картинок (у картинок с сайтов бывают водяные знаки)
 COLLECT_EVERY_MIN = 8  # искать новости не чаще раза в столько минут (кнопки проверяются при каждом запуске)
 
@@ -609,6 +617,144 @@ def collect():
     save_drafts(drafts)
 
 
+# ======================= Матчи NAVI =======================
+
+def panda_get(path, **params):
+    headers = {"Authorization": f"Bearer {PANDA_TOKEN}", "Accept": "application/json"}
+    r = requests.get(PANDA_API + path, params=params, headers=headers, timeout=30)
+    if r.status_code == 401:  # запасной способ передачи токена
+        r = requests.get(PANDA_API + path, params={**params, "token": PANDA_TOKEN}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"PandaScore {path}: код {r.status_code} {r.text[:200]}")
+    return r.json()
+
+
+def find_navi_id():
+    teams = panda_get("/csgo/teams", **{"search[name]": "Natus Vincere", "per_page": 20})
+    for team in teams:
+        if (team.get("name") or "").strip().lower() in ("natus vincere", "navi"):
+            return team["id"]
+    print("Матчи: команда не найдена, PandaScore вернул:", [t.get("name") for t in teams])
+    return None
+
+
+def navi_matches(path, navi_id, sort):
+    """Матчи NAVI. Если фильтр на стороне сервиса не сработал, фильтруем сами."""
+    try:
+        return panda_get(path, **{"filter[opponent_id]": navi_id, "sort": sort, "per_page": 20})
+    except RuntimeError as e:
+        print("Матчи: фильтр не сработал, фильтрую сам:", str(e)[:120])
+        allm = panda_get(path, **{"sort": sort, "per_page": 100})
+        return [m for m in allm
+                if any((o.get("opponent") or {}).get("id") == navi_id for o in m.get("opponents", []))]
+
+
+def parse_dt(value):
+    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")) if value else None
+
+
+def local_tz():
+    try:
+        return ZoneInfo(LOCAL_TZ_NAME)
+    except Exception:
+        return ZoneInfo("Europe/Kiev")
+
+
+def split_teams(match, navi_id):
+    """Возвращает (название соперника, голы NAVI, голы соперника)."""
+    opp_name, navi_score, opp_score = "соперник", None, None
+    for o in match.get("opponents", []):
+        team = o.get("opponent") or {}
+        score = next((r.get("score") for r in match.get("results", []) if r.get("team_id") == team.get("id")), None)
+        if team.get("id") == navi_id:
+            navi_score = score
+        else:
+            opp_name, opp_score = team.get("name") or "соперник", score
+    return opp_name, navi_score, opp_score
+
+
+def event_line(match):
+    serie = (match.get("serie") or {}).get("full_name") or (match.get("league") or {}).get("name") or ""
+    stage = (match.get("tournament") or {}).get("name") or ""
+    parts = [x for x in (serie.strip(), stage.strip()) if x]
+    if len(parts) == 2 and parts[1].lower() in parts[0].lower():
+        parts = parts[:1]
+    return " — ".join(parts)
+
+
+def announce_text(match, navi_id, now):
+    esc = html.escape
+    opp, _, _ = split_teams(match, navi_id)
+    when = parse_dt(match.get("scheduled_at")).astimezone(local_tz())
+    delta = (when.date() - now.astimezone(local_tz()).date()).days
+    day = "СЕГОДНЯ" if delta == 0 else "ЗАВТРА" if delta == 1 else when.strftime("%d.%m")
+    n = match.get("number_of_games")
+    bo = f" · BO{n}" if n else ""
+    lines = [f"📅 <b>{day}: NAVI — {esc(opp)}</b>"]
+    ev = event_line(match)
+    if ev:
+        lines.append(f"🏆 {esc(ev)}")
+    lines.append(f"🕐 {when.strftime('%H:%M')} по Киеву{bo}")
+    return "\n".join(lines)
+
+
+def result_text(match, navi_id):
+    esc = html.escape
+    opp, ns, os_ = split_teams(match, navi_id)
+    won = (match.get("winner") or {}).get("id") == navi_id or match.get("winner_id") == navi_id
+    mark, verb = ("✅", "победила") if won else ("❌", "проиграла")
+    lines = [f"{mark} <b>NAVI {verb} {esc(opp)}" + (f" {ns}:{os_}" if ns is not None and os_ is not None else "") + "</b>"]
+    ev = event_line(match)
+    if ev:
+        lines.append(f"🏆 {esc(ev)}")
+    return "\n".join(lines)
+
+
+def collect_matches():
+    """Анонсы матчей NAVI и итоги. Присылает владельцу черновиками (как и новости)."""
+    drafts = load_drafts()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    last = drafts.get("_last_matches")
+    if last:
+        try:
+            if (now - datetime.datetime.fromisoformat(last)).total_seconds() < MATCHES_EVERY_MIN * 60:
+                return
+        except ValueError:
+            pass
+    navi_id = drafts.get("_navi_id") or find_navi_id()
+    if not navi_id:
+        return
+    done = drafts.get("_matches", {})
+    upcoming = navi_matches("/csgo/matches/upcoming", navi_id, "scheduled_at")
+    past = navi_matches("/csgo/matches/past", navi_id, "-scheduled_at")
+    new_drafts = 0
+    for m in upcoming:
+        when = parse_dt(m.get("scheduled_at"))
+        mid = str(m.get("id"))
+        if not when or m.get("status") != "not_started" or done.get(mid, {}).get("ann"):
+            continue
+        minutes = (when - now).total_seconds() / 60
+        if 0 < minutes <= ANNOUNCE_BEFORE_MIN:
+            send_draft(announce_text(m, navi_id, now))
+            done.setdefault(mid, {})["ann"] = True
+            new_drafts += 1
+    for m in past:
+        end = parse_dt(m.get("end_at") or m.get("scheduled_at"))
+        mid = str(m.get("id"))
+        if m.get("status") != "finished" or not end or done.get(mid, {}).get("res"):
+            continue
+        if (now - end).total_seconds() <= RESULT_MAX_AGE_H * 3600:
+            send_draft(result_text(m, navi_id))
+            done.setdefault(mid, {})["res"] = True
+            new_drafts += 1
+    print(f"Матчи: предстоящих {len(upcoming)}, завершённых {len(past)}, новых черновиков {new_drafts}")
+    drafts = load_drafts()  # send_draft мог изменить файл
+    drafts["_navi_id"] = navi_id
+    drafts["_matches"] = dict(list(done.items())[-200:])
+    drafts["_last_matches"] = now.isoformat()
+    save_drafts(drafts)
+
+
 def run_once():
     """Один проход (для GitHub Actions): обработать накопившиеся нажатия и сообщения."""
     offset = load_drafts().get("_offset")
@@ -627,6 +773,11 @@ def run_once():
             collect()
         except Exception as e:
             print("Ошибка сбора новостей:", e)
+    if OWNER_ID and PANDA_TOKEN:
+        try:
+            collect_matches()
+        except Exception as e:
+            print("Ошибка раздела матчей:", e)
     drafts = load_drafts()
     if updates:
         drafts["_offset"] = updates[-1]["update_id"] + 1
