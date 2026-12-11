@@ -41,7 +41,7 @@ RUMOR_WORDS = ["слух", "инсайд", "может перейти", "мож�
                "интересуется", "интересовал", "близок к", "по информации", "ведёт переговоры",
                "ведет переговоры", "рассматривает"]
 # У NAVI есть составы и по другим играм, а канал только про CS
-OTHER_GAMES_RE = re.compile(r"dota|дота|valorant|валорант|league of legends|pubg|apex|fortnite|mobile legends|rainbow six", re.I)
+OTHER_GAMES_RE = re.compile(r"dota|дота|dreamleague|the international|betboom dacha|valorant|валорант|league of legends|pubg|apex|fortnite|mobile legends|rainbow six", re.I)
 CS_RE = re.compile(r"\bcs2?\b|cs:go|counter-strike|контр-?страйк|hltv|/cs/|/counter-strike", re.I)
 # Прогнозы на ставки и реклама букмекеров нам не нужны
 SPAM_WORDS = ["прогноз", "кэф", "коэффициент", "ставк", "букмек", "betting", "olimp", "1xbet", "фрибет"]
@@ -368,7 +368,7 @@ AI_PROMPT = """Ты редактор русскоязычного телегра
 2. Ники игроков, названия команд и турниров оставляй в написании оригинала (латиницей), не переводи и не склоняй их в латинице. Числа и счёт переноси точно.
 3. Пиши по-русски, коротко и ясно, без оценок и эмоций.
 4. kind = "rumor", если в тексте сказано, что информация неподтверждённая, это слух, инсайд или "может перейти"; иначе "news".
-5. about_navi = true, только если новость про состав NAVI по Counter-Strike 2, его игроков или тренера. Если новость про другую игру (Dota 2, Valorant и т.д.) или про другую команду, то about_navi = false.
+5. about_navi = true, только если новость про состав NAVI по Counter-Strike 2 (игроки, тренер, матчи, трансферы в CS). Игру определяй по турниру, соперникам и никам, используя свои знания: например, DreamLeague и The International — это Dota 2, а не CS. Если новость про другую игру, про другую команду или ты не уверен, что она про CS2, ставь about_navi = false.
 6. quote — самая интересная прямая речь человека из текста, если она есть. QUOTE_RULE
 Ответь только JSON без пояснений:
 {"about_navi": true, "kind": "news", "headline": "до 90 символов", "summary": "1-3 предложения, до 300 символов", "quote": "до 300 символов или пустая строка", "quote_author": "кто сказал, или пустая строка"}
@@ -577,7 +577,13 @@ def collect():
                     continue
                 text = make_text_ai(result, item, source, real_url)
             elif russian:
-                # ИИ недоступен или ответил неверно: делаем пост без него, как раньше
+                # ИИ недоступен или ответил неверно: делаем пост без него, но только при явных признаках CS
+                evidence = f"{item['title']} {item['description']} {real_url} {body}"
+                if not CS_RE.search(evidence):
+                    print("Без ИИ не понятно, что это про CS, пропущено:", item["title"])
+                    seen.add(key)
+                    seen_list.append(key)
+                    continue
                 text = make_text(item, source, article, real_url)
             elif status == "invalid":
                 print("ИИ ответил неверно, пропущено:", item["title"])
