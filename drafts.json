@@ -4,7 +4,7 @@
     "photo": null,
     "status": "rejected"
   },
-  "_offset": 829923551,
+  "_offset": 829923552,
   "c456e2bc": {
     "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
     "photo": null,
@@ -571,7 +571,7 @@
   "81f99ca7": {
     "text": "<b>⚡ НОВОСТЬ: FURIA стала вторым финалистом PGL Major Singapore и сыграет против NAVI</b>\n\nFURIA обыграла 1win в полуфинале PGL Major Singapore и вышла в гранд-финал турнира формата BO5 против NAVI, который состоится в воскресенье.\n\n💬 «Мы чувствуем, что нам нужна эта вишенка на торте в виде мейджора.» — sidde\n\nИсточник: <a href=\"https://www.hltv.org/news/46239/sidde-on-furias-season-we-need-this-cherry-on-top-with-the-major\">HLTV</a>",
     "photo": null,
-    "status": "pending",
+    "status": "published",
     "owner_msgs": [
       42
     ]
