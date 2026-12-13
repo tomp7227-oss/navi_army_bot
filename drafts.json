@@ -333,7 +333,7 @@
   },
   "_ai": {
     "date": "2026-12-13",
-    "n": 3
+    "n": 4
   },
   "_seen2": [
     "https://www.hltv.org/news/46117/short-news-week-47",
@@ -607,15 +607,21 @@
     "https://cyber.sports.ru/cs/1117468789-b1t-vzyal-klatch-1-v-5-v-finale-mejdzhora-v-singapure.html",
     "https://cyber.sports.ru/pubg/1117468738-twisted-minds-s-batulinym-vyigrali-chm-po-pubg-virtuspro-5-ya.html",
     "https://cyber.sports.ru/cs/1117468721-dilare-sdelali-predlozhenie-vo-vremya-mejdzhora-v-singapure-veroyatno-.html",
-    "https://cyber.sports.ru/cs/1117468685-vladelecz-1win-podarit-igrokam-i-treneru-personalizirovannye-chasy-rol.html"
+    "https://cyber.sports.ru/cs/1117468685-vladelecz-1win-podarit-igrokam-i-treneru-personalizirovannye-chasy-rol.html",
+    "https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc1Uza0lKbklTNFB1TUZmb0dPZjJyWkREMjQzbWhfcDh4ZU1EdEZXX2piS3JDYlZ4dmVNeGY4ZDhLbi1CcXVPVkx3OE5kWUdLcm9BWlJYcGNEb3lfNXozWk44U1poT29RVXZ0QUxod1h0Tk11N08tYXNGcENTdktpLVpETEZjSlNhYzBsdXRGbHFmM2RUY28wcUNoS2d6T2RoanN30gGoAUFVX3lxTE9vZlJoZ0NRX1NvTk1aSk9GemM4WldrY1MwMUNMUGFwN0Z0d2RIN2NxdllHYzVtUzluTHd1b2pxVmtIX1BoY29oYk1scHU4Z1Q5VzJYMTU3TUtRNGwxbGxCVmRiNU1uemx3YkZIek1WWVJKQnJWbFBoUU16LTdPdTJ6WXk0dzJkRFZJTUVlNHR0UEFoeTdzbU5ieFhJdmJya25ISVhjMV9YRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdUxwVW5sSkFwMktZNTZxTERuYlp5S244SHUwc18yS3BXS3JkbG9hS2xtUFdsYVN5YmNqSzd1NTFqWEN4dFRYSWpUOXNoUFpuUlUzNmZxeE5yX245ZGFIdzRyYjNhbTdaMmpuTk8wZXNEZ25faktTU3REd203RmhMTHhQY1BlYlJrX2ZJbHVjWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxORUt1ZGg4amI2ZWRHUGpneXlqRzdEMEZkZnVRZXdINkVLTTgzNTF2SkZFR0JnbzN0Rm1WQ3hWWmY2Zm9SSGw3ZmRoUHViNkRQLS1XMWtpLXBBTjB5ak9waktPcXBjN2VjZlNOLVVMVzNQN1QtZnk4LXZOUUJtU1VqR0x4d1RMdDJnVlFrMQ?oc=5",
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxNV2QycTc3ZXpqOGN4SFlmMG8tU0VYV1J6NUJoay1IcWlfbVdJZ0VDSERScDZLLXpxS195NTZRMDF4U0QwRG9vM3JNcUc1T0hsMjJPOFo3RXhHTmFhVEEybzk5SVQ3blpjcUwzQTRvbXZYVExRODhRUUNnWkNERGVua0kwcDBUejI0RkFwUVFocHY?oc=5"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
     "sidde on FURIA's season: \"We need this cherry on top with the Major\"",
     "Furia выиграла мейджор в Сингапуре. Это первый кубок мейджора для Молодого и Екиндара",
-    "B1t взял клатч 1 в 5 в финале мейджора в Сингапуре. Это первый подобный хайлайт в истории"
+    "B1t взял клатч 1 в 5 в финале мейджора в Сингапуре. Это первый подобный хайлайт в истории",
+    "FURIA crowned PGL Major Singapore champions with 3-1 victory over NAVI"
   ],
-  "_last_collect": "2026-12-13T14:54:30.286455+00:00",
+  "_last_collect": "2026-12-13T15:04:26.513739+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
@@ -646,6 +652,14 @@
     "status": "pending",
     "owner_msgs": [
       44
+    ]
+  },
+  "cd7e300e": {
+    "text": "<b>⚡ НОВОСТЬ: NAVI уступили FURIA в финале PGL Major Singapore со счётом 1-3</b>\n\nNAVI проиграли FURIA в гранд-финале PGL Major Singapore со счётом 1-3. Встреча включала карты Dust2 (5-13), Ancient (6-13), Inferno (13-8) и заключительную карту, завершившуюся со счётом 4-13.\n\nИсточник: <a href=\"https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi\">HLTV</a>",
+    "photo": null,
+    "status": "pending",
+    "owner_msgs": [
+      45
     ]
   }
 }
