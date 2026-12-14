@@ -4,7 +4,7 @@
     "photo": null,
     "status": "rejected"
   },
-  "_offset": 829923552,
+  "_offset": 829923553,
   "c456e2bc": {
     "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
     "photo": null,
@@ -800,7 +800,7 @@
   "aec51d72": {
     "text": "<b>⚡ НОВОСТЬ: NAVI поднялись на 3 строчки в рейтинге HLTV</b>\n\nКоманда NAVI поднялась на три позиции и заняла пятое место в обновленном рейтинге HLTV. 1win впервые в истории тега вошла в топ-10, а Falcons опустились на двенадцатую строчку.\n\nИсточник: <a href=\"https://cyber.sports.ru/cs/1117470441-1win-vpervye-v-istorii-tega-podnyalas-v-top-10-rejtinga-hltv-falcons-o.html\">Sports.ru Кибер</a>",
     "photo": null,
-    "status": "pending",
+    "status": "published",
     "owner_msgs": [
       50
     ]
