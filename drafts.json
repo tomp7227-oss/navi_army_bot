@@ -336,7 +336,6 @@
     "n": 0
   },
   "_seen2": [
-    "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbXhOamhLTHpvVzEwN3FUUmF1Q0pZWkV3SzNERUt1UkFWZV83R3RjRnRjZUd5Y3k0XzhaY0ZMZ0pILW1NNFl2NHpqTGp1ZzFoUzNhbTVxUk1EdzBoM1pZLXR6RFNKamRyTnF5aExjYm1xaFJkaDk3RFFBZ01mb2hxX21RU09SdEk3TjJNNEJzNzNxbjDSAZMBQVVfeXFMT214TmpoS0x6b1cxMDdxVFJhdUNKWVpFd0szREVLdVJBVmVfN0d0Y0Z0Y2VHeWN5NF84WmNGTGdKSC1tTTRZdjR6akxqdWcxaFMzYW01cVJNRHcwaDNaWS10ekRTSmpkck5xeWhMY2JtcWhSZGg5N0RRQWdNZm9ocV9tUVNPUnRJN04yTTRCczczcW4w?oc=5",
     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWUJjT3BlU1VYRzJxMGdhWl9rVWpFLXYyTmQzem5idEVMUzB0cVRMMVd0eTUwbEl6MWJsbG90eUlWZjZkbl9SZ3pONVEyTHFmV183cy1oWGxHNDlGaFhoRlEtUG51WTg5OWhWMThJM3k0Q2x3US1UV3gyZ2dEQnRVenBvQ3pRXzVaNGt0VHNRTm5EUVQwOFVCc1NzN1JDd2fSAZ8BQVVfeXFMTVlCY09wZVNVWEcycTBnYVpfa1VqRS12Mk5kM3puYnRFTFMwdHFUTDFXdHk1MGxJejFibGxvdHlJVmY2ZG5fUmd6TjVRMkxxZldfN3MtaFhsRzQ5RmhYaEZRLVBudVk4OTloVjE4STN5NENsd1EtVFd4MmdnREJ0VXpwb0N6UV81WjRrdFRzUU5uRFFUMDhVQnNTczdSQ3dn?oc=5",
     "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ3VYc0p3S2NDNTF4OTkyUlNOcm9WclVSd0hxVmFGV2o1TjRGNVExWXJ6LVBqQlBZbUhId1VidkRiZjNZYkxEMHEydjdGdEFId0REMllLQVNab0ltT2QxWG9PZVRtMlZudG9YeUdjV1Q2Qk9sNE1mWmViUXRoeTE0SzVfeW53dHZJeWtjek12MF9POUhhZXF6RDl0Tm50OGdtcEJHcUZR0gGrAUFVX3lxTFBwNTBfaUpsdE8ybHNZMjZMUHlUb0lQVU5JYmstcGNfLTcxeE9MblFvYlpzQXo0ZDVVQWdUdUxlYjBRNGNCcDdiMlpiM1hhUnBxQ0UxclRBOTdGTGd2ZzFRYU9CT08xN1RlUEhaYm0yOUlwQ0Q3VkZxVFZyNVV3Z0ZUMmsyMHhlOVM3T3NGWVRhbmV5WWdDOFQ4bjJsRWx6ZnN2NzZTbmR4M1NCRQ?oc=5",
     "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMjAtNzVEZXA5WXJGM25MZmtRU1F3VEh3a3NHb1hNc3ZybmVvMzlrNDlwWTAteUVfb3JPMVgzbG1EaEhubU8xcVI1Y1dvNExGS2hST0JKZkQzRzVkeGNwOUY1Q0VjQjgxS05Gb0xxLVZRS3l4YldoYlhZS2I0aVcwdy1DU19sWk5QUXVJb3dzZGZZRElPN0UyeV9R0gGfAUFVX3lxTE1ZQmNPcGVTVVhHMnEwZ2FaX2tVakUtdjJOZDN6bmJ0RUxTMHRxVEwxV3R5NTBsSXoxYmxsb3R5SVZmNmRuX1Jnek41UTJMcWZXXzdzLWhYbEc0OUZoWGhGUS1QbnVZODk5aFYxOEkzeTRDbHdRLVRXeDJnZ0RCdFV6cG9DelFfNVo0a3RUc1FObkRRVDA4VUJzU3M3UkN3Zw?oc=5",
@@ -1335,7 +1334,8 @@
     "https://cyber.sports.ru/tech/1117534046-na-kinopoiske-proizoshel-sboj-vo-vremya-novogodnego-obrashheniya-putin.html",
     "https://cyber.sports.ru/streamers-twitch/1117534075-osipenko-poprosil-u-deda-moroza-vstrechu-s-meddisonom-v-novogodnem-rol.html",
     "https://cyber.sports.ru/cs/1117534106-faceit-navsegda-zabanil-otcza-9-letnego-igroka-aurora-shalun-on-otricz.html",
-    "https://www.hltv.org/news/46339/fear-renews-deal-at-fnatic"
+    "https://www.hltv.org/news/46339/fear-renews-deal-at-fnatic",
+    "https://www.hltv.org/news/46340/big-bench-gr1ks"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
@@ -1350,7 +1350,7 @@
     "1win впервые в истории тега поднялась в топ-10 рейтинга HLTV. Falcons оказались вне десятки",
     "Makazze из NAVI занял 13-е место в топ-20 игроков года. Он впервые попал в рейтинг"
   ],
-  "_last_collect": "2027-01-01T14:06:29.927310+00:00",
+  "_last_collect": "2027-01-01T14:16:28.114229+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
