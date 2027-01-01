@@ -336,7 +336,6 @@
     "n": 0
   },
   "_seen2": [
-    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRUpYeVlhU1ZBQUJicV9LenRoaVJCMmF0aDRqUmdPRVRzc3E1UFBFR2VyY0ZoVm5DQV9vcVBDa3ZRSlFGM3dFV2k4eVZtazlOY3ZJcXQ2cWI2VEprZFdRcHZDUG4za2lrSVZsVFJaNUtyUjV6QVVBR0xNdkhGR3hfbklYMGJncTlicTRhUGRSUy0xVU1STHdWN0o0UFZwMDVWRHo1QXJoOG1oQS01VDlxSGx0YXo2cjE0MEJWSVg3UWJ3Mkk?oc=5",
     "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQzByWm02Y2toVXk3TFQ5ZHp2amNkWFN2NFRtYWpXb0g2Wnh2ekdUSEppa3BFeDV2VnVrbThneDNVU1FkM1lSUm43QzR1QlB6VU1JM1lfY2N2NVhJR0lFQk10RGRGVFpLbDQzaGJYOThOSmlwdG9LTW8zNnlIOXloYy1WZUF0SHZSWUlfQUNaSFQyRXhrcW56RHdGa3BsMzF4VFNCamFpWGtuZUtaNU9zeXRMeE1Kd0ZqZGNLc0tsdUZTSTJ4TjkyUlFFSXhtOXZQSkxqejMzS1NfMDg?oc=5",
     "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNX24zemtfZlg0NVBIZGFjM1Q2aGZoWFI3eDEwa2VWcFQ1MXhMOTB6WjRxdUZLazY0TDRlX3l0OVk5UnZEdHNNamc3aGdjRWNqS0lxWHppcjFwWUc3RTNTRFZWcEZqNlV0ZkRGUlhNczZvMmpIZWJUS3lVM3JQaUJBZWxDS1lDTlZKYjFhemtnalhZRGZxS2FTbktIREtQWUhnVFhaOGJBWGtnUdIBqgFBVV95cUxNX24zemtfZlg0NVBIZGFjM1Q2aGZoWFI3eDEwa2VWcFQ1MXhMOTB6WjRxdUZLazY0TDRlX3l0OVk5UnZEdHNNamc3aGdjRWNqS0lxWHppcjFwWUc3RTNTRFZWcEZqNlV0ZkRGUlhNczZvMmpIZWJUS3lVM3JQaUJBZWxDS1lDTlZKYjFhemtnalhZRGZxS2FTbktIREtQWUhnVFhaOGJBWGtnUQ?oc=5",
     "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTW9vM3RtNF9rUF9Md0phWlVtdVdRNHZuTVhtLXJMTlRtRWMwWm0yX1RNR2lNNEg3LVRJQjBRekQyUlNtcDBHNEVLLVFjZ09CODFZUVBkUS14RU9keGQ2QmdQUVBQR1ZuV3hpX2Naa3dlMGZ5dmN5Ym9NbjdWMnpRTzJRNFY3TmVJalBXTFdhT1k5clRHSUkzOVVZNGtNRUVSaTBsZk91bks5QkdORm83c9IBtgFBVV95cUxPOEh5LVJWNlQ1dDFzRUhhaHBPNW9KSW9lMTJYRHppdTI0Z190Z3NNQjZ5WGtQM1E2dFpiQlJWRlJEb3RfOE1HRmFzT00xdzMzdE44X3ZsdVFTUmdtdkROWVlyQ3FnSDBYMllEbjNKTnRtY0FrNTBwOG05SnU3MV9TOUtiZnRfWXU0NmlEenUwOG40enB4X3p3SlNhTGNzSkVHaV9sRUhnbkpVZnlHZGN6NU5wZkhxZw?oc=5",
@@ -1335,7 +1334,8 @@
     "https://cyber.sports.ru/games/1117534187-prodazhi-meccha-chameleon-prevysili-22-mln-kopij-igru-pro-pryatki-razr.html",
     "https://www.hltv.org/news/46340/jboen-returns-to-big-to-replace-gr1ks",
     "https://www.hltv.org/news/46341/top-20-players-of-2026-b1t-11",
-    "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSUlPNzRMTHhCWWlGRjhZRDdpM1JCOTRSRzJkeVU3a3Vabm4taWk4Q2ZNM0tPbGU4ODQ1dDZfNHpBX1I3VDJ3LUFTX2s2QzhOWUl4MnRMY1dzY280b2NUdnAwTnRqRzBsYWFwcjR0amhnd3Zyd003NFk4dm1MenFWamNNa2JBX3ZCMjNFT1RtTWJDa0Y1Q2VqRWZ6SnR3aTV6V0h5Sg?oc=5"
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSUlPNzRMTHhCWWlGRjhZRDdpM1JCOTRSRzJkeVU3a3Vabm4taWk4Q2ZNM0tPbGU4ODQ1dDZfNHpBX1I3VDJ3LUFTX2s2QzhOWUl4MnRMY1dzY280b2NUdnAwTnRqRzBsYWFwcjR0amhnd3Zyd003NFk4dm1MenFWamNNa2JBX3ZCMjNFT1RtTWJDa0Y1Q2VqRWZ6SnR3aTV6V0h5Sg?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSUlPNzRMTHhCWWlGRjhZRDdpM1JCOTRSRzJkeVU3a3Vabm4taWk4Q2ZNM0tPbGU4ODQ1dDZfNHpBX1I3VDJ3LUFTX2s2QzhOWUl4MnRMY1dzY280b2NUdnAwTnRqRzBsYWFwcjR0amhnd3Zyd003NFk4dm1MenFWamNNa2JBX3ZCMjNFT1RtTWJDa0Y1Q2VqRWZ6SnR3aTV6V0h5StIBqgFBVV95cUxPa2h5Wng4SWloQ2Z1TE5rMEF3QnhZUlp1cEFaVkJJVnhNU01qNzRuQ0hIR2g1UWhULXlpYnRBazRNSFRsX3g2dmJEZXk0aXBZeTFjLWdjOGZpOVh5MDQ3WldlWVVkRzE0d3BITnNzVjNtczBJOGVRdGJuTnN3WFRkd241M2txeFFNUk5HRVh1RldpSU5nV3R3V0lUd2VQaGZFcTZfZndaS1pJQQ?oc=5"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
@@ -1350,7 +1350,7 @@
     "1win впервые в истории тега поднялась в топ-10 рейтинга HLTV. Falcons оказались вне десятки",
     "Makazze из NAVI занял 13-е место в топ-20 игроков года. Он впервые попал в рейтинг"
   ],
-  "_last_collect": "2027-01-01T16:18:27.308341+00:00",
+  "_last_collect": "2027-01-01T16:26:28.837585+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
