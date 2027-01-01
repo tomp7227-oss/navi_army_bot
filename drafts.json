@@ -336,7 +336,6 @@
     "n": 0
   },
   "_seen2": [
-    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaWdka1dfaF9DMXg1TXcxVUVGc1ZuVkhydkJWVHdVVGs1SV83RjBwak1pU3hRVV9QSXlnWGNKME1LLXNna0NEVzVNX1JWR1dMd0hQX3RhcjRFemNESmlLOS0wVHNSUk5uVjNxcW1ZOVQxemp4TG5Wel96dDA4SnQyVmhqNGtmdDdDNW5mWmV0WUM0M01tdHJmLS1tMVZZMm9sQktqZVI0bGlrSm5RMHBVTktjVjFXbVNmZE9V0gGwAUFVX3lxTE1xMWZTc3l1T3ZuTDlxYk9jZ2IzRDl5NGVCY0tFU2hJQ0lvNUlBTVlMcTRUSjI1ci1ZZWJKZnZSZmZhR3d1bVJzWm1TWmljeUxCa1Z0dUhVeXI4STFQMW91QlRmMEpUcG9PajIwWlJMUEc4a1htTVQzT3k5eGtSMUFUbHJuZ1k1Wmk3MFhHUmF6eWg0T1UzaFFLY3ZQcnlSVndtOXJDRVNqZUt0aVBkUlpt?oc=5",
     "https://news.google.com/rss/articles/CBMinwFBVV95cUxONDEzcXVGa25mcVpuN3hSajA4dGFuNUl1OGJVTFNxSVJJd1R0eWhsWV9ENzNnc1RmZHNhajE0X21mVHlaeXFjdmFQTldQSnBiTnZTTUY5cmc0LVRUNXNmd2RwQjVmemRCMnRPbm9WbDkxbUlDTTdKZTZnZUhqNWdvRlVaWGtNREw3YnFWTWpvaU0tTzVTbkJkc0c5QUVEWUXSAaQBQVVfeXFMUDJONlBwY05oU3ZKNmRKSTNXTDdTSkJXU3E5dy1Nb29OREpLR1IxZklaNnZiZkpneW90a1pCQjlnc3NvanU0U0tBV2phby1RUWtIdlhucXVWSW10M0xHVjktYURYNjZGbU9wZk9RQUZKdDRyWGtQNnh5M041VHhWcEVFVUNhaGtDQTN1V0ZkYTVNSnlVQjR0YkZ6Y25jTUpMeDRfQUw?oc=5",
     "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbXhOamhLTHpvVzEwN3FUUmF1Q0pZWkV3SzNERUt1UkFWZV83R3RjRnRjZUd5Y3k0XzhaY0ZMZ0pILW1NNFl2NHpqTGp1ZzFoUzNhbTVxUk1EdzBoM1pZLXR6RFNKamRyTnF5aExjYm1xaFJkaDk3RFFBZ01mb2hxX21RU09SdEk3TjJNNEJzNzNxbjDSAZMBQVVfeXFMT214TmpoS0x6b1cxMDdxVFJhdUNKWVpFd0szREVLdVJBVmVfN0d0Y0Z0Y2VHeWN5NF84WmNGTGdKSC1tTTRZdjR6akxqdWcxaFMzYW01cVJNRHcwaDNaWS10ekRTSmpkck5xeWhMY2JtcWhSZGg5N0RRQWdNZm9ocV9tUVNPUnRJN04yTTRCczczcW4w?oc=5",
     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWUJjT3BlU1VYRzJxMGdhWl9rVWpFLXYyTmQzem5idEVMUzB0cVRMMVd0eTUwbEl6MWJsbG90eUlWZjZkbl9SZ3pONVEyTHFmV183cy1oWGxHNDlGaFhoRlEtUG51WTg5OWhWMThJM3k0Q2x3US1UV3gyZ2dEQnRVenBvQ3pRXzVaNGt0VHNRTm5EUVQwOFVCc1NzN1JDd2fSAZ8BQVVfeXFMTVlCY09wZVNVWEcycTBnYVpfa1VqRS12Mk5kM3puYnRFTFMwdHFUTDFXdHk1MGxJejFibGxvdHlJVmY2ZG5fUmd6TjVRMkxxZldfN3MtaFhsRzQ5RmhYaEZRLVBudVk4OTloVjE4STN5NENsd1EtVFd4MmdnREJ0VXpwb0N6UV81WjRrdFRzUU5uRFFUMDhVQnNTczdSQ3dn?oc=5",
@@ -1335,7 +1334,8 @@
     "https://cyber.sports.ru/cinema/1117533178-v-seriale-garri-potter-smenitsya-dzhinni-uizli-aktrisa-pokinula-proekt.html",
     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc3E3RFgzT3JpMnJ4ZnRhZno3ZDU2NkViTXpEOFMwWWhYVmowMHNsYTFOb0VHRVdvSTctMERiQktzME5JR1ZSeDlJd2cwMkJHcGdUT3FxN1gtTHFDUEtzMUxjYldGQzFSeHotUy1QSDFmdzR4S2FzV3NWUlhraWQ3OHJzdFlqeVJCeWNTSGV3NG5iVEFJV0RfVlBkWnhZYnpmVzdsNXlEV1_SAa4BQVVfeXFMT3VsOExJZnkwN2wzWW9qVUtvc1MzaXEtSHQ0LUlQQ0dnVUZJODlEWGdfcjVoMkRGb2JjTy11UlI1bjJXWEdnSWduX1NGMUZoM01pTUJmaHJGeDR6dVBrZWVYbWVoMWhVUW9IcXJvTGtKdFZOclREbGlUVzFqeXdEUVdCTTQxdEstUVc0ek5SNmZFTDVjM1JPM1ZyWlBfVy12ckFLUkZLbjlMV0xhc2ln?oc=5",
     "https://cyber.sports.ru/tech/1117534046-na-kinopoiske-proizoshel-sboj-vo-vremya-novogodnego-obrashheniya-putin.html",
-    "https://cyber.sports.ru/streamers-twitch/1117534075-osipenko-poprosil-u-deda-moroza-vstrechu-s-meddisonom-v-novogodnem-rol.html"
+    "https://cyber.sports.ru/streamers-twitch/1117534075-osipenko-poprosil-u-deda-moroza-vstrechu-s-meddisonom-v-novogodnem-rol.html",
+    "https://cyber.sports.ru/cs/1117534106-faceit-navsegda-zabanil-otcza-9-letnego-igroka-aurora-shalun-on-otricz.html"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
@@ -1350,7 +1350,7 @@
     "1win впервые в истории тега поднялась в топ-10 рейтинга HLTV. Falcons оказались вне десятки",
     "Makazze из NAVI занял 13-е место в топ-20 игроков года. Он впервые попал в рейтинг"
   ],
-  "_last_collect": "2027-01-01T12:40:56.012772+00:00",
+  "_last_collect": "2027-01-01T12:51:08.393524+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
