@@ -333,14 +333,9 @@
   },
   "_ai": {
     "date": "2027-01-02",
-    "n": 0
+    "n": 1
   },
   "_seen2": [
-    "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUkxGUG1EY0tnRUtBdERkbkp4dXdUaXd3TlZSZl9pSXBaOWpVMHoyNTBYVWtBLXE0WThWMVMzV1pJM1BucXk5UGU1WlpJdXl2TlQweTd4Ukh4b2ZkVURncW5HT3M3RnZCSER4Qk0welRyMmJYV01QdndiR25TdkQtXzZqbHVxOU9qdXIxdExMZ3BISnlmZTlIX0hDN1NXZ2N4NWpPRC1Xd9IBpwFBVV95cUxQUkxGUG1EY0tnRUtBdERkbkp4dXdUaXd3TlZSZl9pSXBaOWpVMHoyNTBYVWtBLXE0WThWMVMzV1pJM1BucXk5UGU1WlpJdXl2TlQweTd4Ukh4b2ZkVURncW5HT3M3RnZCSER4Qk0welRyMmJYV01QdndiR25TdkQtXzZqbHVxOU9qdXIxdExMZ3BISnlmZTlIX0hDN1NXZ2N4NWpPRC1Xdw?oc=5",
-    "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUi04TktXcEpoRU1pcHdUTloxNDZOXzZ3cmVnRk9vYm5HWTdMX1dCYkZzVkpfMk5UUVRUaV9kaC1GTkloY3FxU2daZEZlV09LbnVQbzhUem5wSnNuZ2RqRXRnWTRocGN2X1RzTFhna3psUm9JSnR2d3Q4a2p4VlgyeDlBM1ppRDZOR21yTjNQRG5HRWlWOG5XekJKd9IBoAFBVV95cUxPaV9IT3ZpUnVQTWRHWTNCZERmaGdGR0U5Sjl4bkhKOGRCWU1oc1N3aHJTSUxsR3AzM3k2eGRLcnpKMlgtaEx1SURrSkdsVEFTdDZSS1lZMWQ3bDc2QkpodFdaQjAxLTN4RklSUlhtRUtvdFpUVUVicE1Sc1dYSHpOYzIzMEhScVZYd0JuTmVTdGlXN3UxMUpySkI5cXpDNnlr?oc=5",
-    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcW1hYkJTSGR1TmRhU0RLZnlpNjRyOFdFYzNLYnJiRXJzN3VyMlJ2MHFEYWg5eENONTFKSkZuYnpMRkREX3RMYXVnU0xwU1pnZXpVWDJ0SFQ0bC05NHpjMlJ6azlGMDBVWXRYeVJicUl4dnd2aDhHdlJVQlFadFJQbktpRTVEMkZmUnZxVTV4Q3Z3RUcxQ2JTcdIBmAFBVV95cUxQcW1hYkJTSGR1TmRhU0RLZnlpNjRyOFdFYzNLYnJiRXJzN3VyMlJ2MHFEYWg5eENONTFKSkZuYnpMRkREX3RMYXVnU0xwU1pnZXpVWDJ0SFQ0bC05NHpjMlJ6azlGMDBVWXRYeVJicUl4dnd2aDhHdlJVQlFadFJQbktpRTVEMkZmUnZxVTV4Q3Z3RUcxQ2JTcQ?oc=5",
-    "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOXhfYktLWUVXYTJ2cXJVQTJaQUNHbEhVV2NpMzFHSmFac21iZ25HUjRodkhsWGRELTlvWnE1M1ZOWWdydEhHcldMZnhMOWFsaWk2YldIdUVIZlREcGRsZUJxS0FyWGdnd21JN1VTWWlCQWFENW04MW41bTZpMk1wTTFOX201RHpQVjhvbm9KdlM3ZWhlSEwwN2tUb00tdlZ1ck1QatIBpAFBVV95cUxOOXhfYktLWUVXYTJ2cXJVQTJaQUNHbEhVV2NpMzFHSmFac21iZ25HUjRodkhsWGRELTlvWnE1M1ZOWWdydEhHcldMZnhMOWFsaWk2YldIdUVIZlREcGRsZUJxS0FyWGdnd21JN1VTWWlCQWFENW04MW41bTZpMk1wTTFOX201RHpQVjhvbm9KdlM3ZWhlSEwwN2tUb00tdlZ1ck1Qag?oc=5",
-    "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZFZHMHZhWFhOa1pMX2hFTkpNc29SOHlXczNhamYxaXdqc2JRaG1jZ016U04wdmRKU0ZMQS0wQldwOVB0cFFfeXhSSWVfZGo1aFdkZVRjdHNySWFCVFlvX3hpU2tNRVNmbDFvbFBMaXBuSVRkNDBnTkR0cVlLTER1ZENwUWIxME1UZV9YQl9CaXZKTXJzd0ZzUWNn0gGaAUFVX3lxTE9kVkcwdmFYWE5rWkxfaEVOSk1zb1I4eVdzM2FqZjFpd2pzYlFobWNnTXpTTjB2ZEpTRkxBLTBCV3A5UHRwUV95eFJJZV9kajVoV2RlVGN0c3JJYUJUWW9feGlTa01FU2ZsMW9sUExpcG5JVGQ0MGdORHRxWUtMRHVkQ3BRYjEwTVRlX1hCX0JpdkpNcnN3RnNRY2c?oc=5",
     "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ2tyb0J2MDBsMlBIclZyUWoyVk8tbzZzLXBDMjA0bmxzcUxHcEl5YXgwYzVXS0Y5aDdfaGZUV2tUTW9xV0RFOWoyM3EzWU5JRkFDNE9XejNtRGVsaTgtQ0prOVpGX3p5dkNBYVMtOU1lRGt4NkFhRnNRSk1qNVZsOUxieDVLZThWUFE4TjBTdHBYa2NUczd5b0JvTWZUNnYzOW1NWUo0Y9IBpwFBVV95cUxNZ2tyb0J2MDBsMlBIclZyUWoyVk8tbzZzLXBDMjA0bmxzcUxHcEl5YXgwYzVXS0Y5aDdfaGZUV2tUTW9xV0RFOWoyM3EzWU5JRkFDNE9XejNtRGVsaTgtQ0prOVpGX3p5dkNBYVMtOU1lRGt4NkFhRnNRSk1qNVZsOUxieDVLZThWUFE4TjBTdHBYa2NUczd5b0JvTWZUNnYzOW1NWUo0Yw?oc=5",
     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRVJCc1VpM3h2S09KMTR0U3ZYOHZUazNXV1psVzJyTlRGaVhsVDNsQVRpeVUwbEJxOGNZRFpjY3p5Z0xwX2ZNaWNsNUMyT0pIaVJTZXE3TmJqeFFZT0UxalpNNXBwY0o3cFNXT3ZYU0JWRURnWVFMb2dlRFRfNm1PVlRWUDdRNXBrN0xfbjBfcUNyS0EwQ3VKZ1VVNXZhalZsM3g3UklIVmZBMWdsMnJSeXRoM3FsOTVGVzZR?oc=5",
     "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbF9qUlNuTnFZN293bWhMcTRrQWdBZ0doQlpsWThTUWMzRnBfTlhMU0RCWEo5Wk5LbkFSOEFjRlVuX0pZMWNQYTE1SjlwX3pYc0MyQ3E4RVRSbmdZcHoybEZER1pVLTNyZ0lkeHJVLXZuSVpLUlBwQVh1TFhOcUJUM2lIWQ?oc=5",
@@ -1335,7 +1330,12 @@
     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNG11dTFqV2Fic19jcWJ1TEJEZE5WRFNLRjI0dmZOQ2hOYWZ4aldLWjFJTkdnNkZyUVV5Zkl0ejVfeFJZRkh4NktLX3c5eHBtWnItbnVDVWNNNW1PSkhER25iNjJfeWRpMEE4LTZEZVhicUt6OFhGSDIyYm9MRnBMRm9kZ2dqZ1JfcXM4?oc=5",
     "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qaGJpbFFJSFRpbEtwN18tSXpldTNkZExEdFBGUnV5SWxvcFJmYmhxUkRqZkNja05FYzRZaFBncVRHMTNTQ1hnTmNCQV93cGxibVVJeV9OVkNRX3FyOTlnaGlwcHByRWVMSUJRWXNWT28?oc=5",
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNU3dFdmo4a0ZSRFlhVF9ZV0hGMDhQUkxuendUc29LMWxTU3I1VXpSaW81QXlzMHl5MkNKTHBsZ2l5N3ZmNnlwNF9NeWQ2UTZLSXNiT2RVS2xSNUtRT3h3VWN4UzZtOGpOWTR6T21ac2UxTGxFcnZXQXBmWVVBVmFNSkJoQTBabXpFeDFsbGQ3SUJQU2ZmVEtzZGs2ONIBoAFBVV95cUxNN3ZDNzYzMGxtSW12Q01fNjliczhTVWY5cGxWQTdDX21YT3gyOXRmczBncVN0V3VBcVk4VmVYQzR0YkdSam9Ld3hYTEZhMUtXMHc2VUZoX3liUFZ0bHJkZUxaYW1zWlZtRGlqR3JHdElFdlRySC0tZTdKZjh2SU1saS0yc29CeDRTYTV6eEVKNXVJS2ZRMUJsemM2LTI4a0ND?oc=5",
-    "https://www.hltv.org/news/46343/luminosity-bench-azuwu"
+    "https://www.hltv.org/news/46343/luminosity-bench-azuwu",
+    "https://cyber.sports.ru/streamers-twitch/1117535658-rostik-i-dred-nabrali-bolshe-1-mln-zritelej-na-twitch-1-yanvarya.html",
+    "https://cyber.sports.ru/tech/1117535644-kinopoisk-nachislit-po-500-ballov-plyusa-polzovatelyam-iz-za-sboya-vo-.html",
+    "https://cyber.sports.ru/cs/1117535638-faze-mogla-zaprosit-u-navi-2-mln-dollarov-za-transfer-twistzz-banks.html",
+    "https://cyber.sports.ru/games/1117535631-skyblivion-vyjdet-20-marta-fanatskij-remejk-oblivion-razrabatyvayut-s-.html",
+    "https://cyber.sports.ru/cinema/1117535625-deniel-redkliff-o-novom-ispolnitele-roli-garri-pottera-on-tochno-luchs.html"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
@@ -1349,9 +1349,10 @@
     "Fallen смотрел повтор финала в постели с женой в полпятого утра",
     "1win впервые в истории тега поднялась в топ-10 рейтинга HLTV. Falcons оказались вне десятки",
     "Makazze из NAVI занял 13-е место в топ-20 игроков года. Он впервые попал в рейтинг",
-    "B1t занял 11-е место в топ-20 игроков года. Он попал в рейтинг пятый раз в карьере"
+    "B1t занял 11-е место в топ-20 игроков года. Он попал в рейтинг пятый раз в карьере",
+    "FaZe могла запросить у NAVI 2 млн долларов за трансфер Twistzz (Banks)"
   ],
-  "_last_collect": "2027-01-02T11:10:52.333070+00:00",
+  "_last_collect": "2027-01-02T11:21:18.655973+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
@@ -1446,6 +1447,14 @@
     "status": "pending",
     "owner_msgs": [
       52
+    ]
+  },
+  "6bfd2ead": {
+    "text": "<b>🔄 СЛУХИ: FaZe могла запросить у NAVI 2 млн долларов за трансфер Twistzz</b>\n\nПо информации Бэнкса, выкуп Twistzz мог обойтись украинскому клубу в 2 млн долларов. Инсайдер уточнил, что информация исходит не от него. Официальных заявлений от NAVI и FaZe пока не поступало.\n\n<i>Информация неподтверждённая.</i>\n\nИсточник: <a href=\"https://cyber.sports.ru/cs/1117535638-faze-mogla-zaprosit-u-navi-2-mln-dollarov-za-transfer-twistzz-banks.html\">Sports.ru Кибер</a>",
+    "photo": null,
+    "status": "pending",
+    "owner_msgs": [
+      53
     ]
   }
 }
