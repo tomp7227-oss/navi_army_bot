@@ -4,7 +4,7 @@
     "photo": null,
     "status": "rejected"
   },
-  "_offset": 829923553,
+  "_offset": 829923554,
   "c456e2bc": {
     "text": "Тестовый пост: проверка кнопок «Одобрить» и «Отклонить».",
     "photo": null,
@@ -1352,7 +1352,7 @@
     "B1t занял 11-е место в топ-20 игроков года. Он попал в рейтинг пятый раз в карьере",
     "FaZe могла запросить у NAVI 2 млн долларов за трансфер Twistzz (Banks)"
   ],
-  "_last_collect": "2027-01-02T11:40:57.251912+00:00",
+  "_last_collect": "2027-01-02T11:50:56.935255+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
@@ -1452,7 +1452,7 @@
   "6bfd2ead": {
     "text": "<b>🔄 СЛУХИ: FaZe могла запросить у NAVI 2 млн долларов за трансфер Twistzz</b>\n\nПо информации Бэнкса, выкуп Twistzz мог обойтись украинскому клубу в 2 млн долларов. Инсайдер уточнил, что информация исходит не от него. Официальных заявлений от NAVI и FaZe пока не поступало.\n\n<i>Информация неподтверждённая.</i>\n\nИсточник: <a href=\"https://cyber.sports.ru/cs/1117535638-faze-mogla-zaprosit-u-navi-2-mln-dollarov-za-transfer-twistzz-banks.html\">Sports.ru Кибер</a>",
     "photo": null,
-    "status": "pending",
+    "status": "published",
     "owner_msgs": [
       53
     ]
