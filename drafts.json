@@ -336,7 +336,6 @@
     "n": 0
   },
   "_seen2": [
-    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQVVkTDJqSWFsREZVX1FyQ0NiQ1kybnB1MVhxOU5CWjI5QU5iMkJzZ25lUGtReHllS3BtV25nTl9YT1BxVWp0V2pNVEp4ZF9qMDFzZkxkMldvOGlReDhIQVpVTW9DUVhtSmpIZXF4T1N4NmprU21NTDRiRHJJdWhJM0lBOWJmVUZNb0I5NkpEczNwUWR6RUNiLTB0ONIBmwFBVV95cUxQQVVkTDJqSWFsREZVX1FyQ0NiQ1kybnB1MVhxOU5CWjI5QU5iMkJzZ25lUGtReHllS3BtV25nTl9YT1BxVWp0V2pNVEp4ZF9qMDFzZkxkMldvOGlReDhIQVpVTW9DUVhtSmpIZXF4T1N4NmprU21NTDRiRHJJdWhJM0lBOWJmVUZNb0I5NkpEczNwUWR6RUNiLTB0OA?oc=5",
     "https://news.google.com/rss/articles/CBMisgFBVV95cUxObHFKd3I2TGp2dnBIR2ZnbnFSRC1iV25mTDZ1S3hMUmVxSVl2dzRVNVJMcS03cjAydFJGbmY3MmtGS1R1NVc1OGlKMW5jbWx2SnJuSWh2R2VzWC1oZENUZjY0cXRpNXktdS0zWG42eTZKa0VVNkR3SzRoVUVGclg2OVBMaEhqWkd3VExuMktObzVhTW9ZejRmUVRMM3pETkxaZ0M5ZnVjRHExUU9GcWNJUkp30gGyAUFVX3lxTE5scUp3cjZManZ2cEhHZmducVJELWJXbmZMNnVLeExSZXFJWXZ3NFU1UkxxLTdyMDJ0UkZuZjcya0ZLVHU1VzU4aUoxbmNtbHZKcm5JaHZHZXNYLWhkQ1RmNjRxdGk1eS11LTNYbjZ5NkprRVU2RHdLNGhVRUZyWDY5UExoSGpaR3dUTG4yS05vNWFNb1l6NGZRVEwzekROTFpnQzlmdWNEcTFRT0ZxY0lSSnc?oc=5",
     "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ0doNkpUTWQ5MTZSVWFiejBEamtJVG91R0EtYUpJTVk1VWtJcDVOOGFQYWU5UGc2UUtSY1p2Z2gyOXlSWjRDOXNqc1d0V1dvQTd3eEtrWDFWak9TYThmcklyZXFHcU9OVVE3bXI5ZWF0VG9MbHJrNVRTU3dJVGFMM21ySDNNNnQzUTNNOFdBQzREZmdyczVmLS0wbG0td9IBngFBVV95cUxQZ0doNkpUTWQ5MTZSVWFiejBEamtJVG91R0EtYUpJTVk1VWtJcDVOOGFQYWU5UGc2UUtSY1p2Z2gyOXlSWjRDOXNqc1d0V1dvQTd3eEtrWDFWak9TYThmcklyZXFHcU9OVVE3bXI5ZWF0VG9MbHJrNVRTU3dJVGFMM21ySDNNNnQzUTNNOFdBQzREZmdyczVmLS0wbG0tdw?oc=5",
     "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUkxGUG1EY0tnRUtBdERkbkp4dXdUaXd3TlZSZl9pSXBaOWpVMHoyNTBYVWtBLXE0WThWMVMzV1pJM1BucXk5UGU1WlpJdXl2TlQweTd4Ukh4b2ZkVURncW5HT3M3RnZCSER4Qk0welRyMmJYV01QdndiR25TdkQtXzZqbHVxOU9qdXIxdExMZ3BISnlmZTlIX0hDN1NXZ2N4NWpPRC1Xd9IBpwFBVV95cUxQUkxGUG1EY0tnRUtBdERkbkp4dXdUaXd3TlZSZl9pSXBaOWpVMHoyNTBYVWtBLXE0WThWMVMzV1pJM1BucXk5UGU1WlpJdXl2TlQweTd4Ukh4b2ZkVURncW5HT3M3RnZCSER4Qk0welRyMmJYV01QdndiR25TdkQtXzZqbHVxOU9qdXIxdExMZ3BISnlmZTlIX0hDN1NXZ2N4NWpPRC1Xdw?oc=5",
@@ -1335,7 +1334,8 @@
     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOY0x4VG5sRkVTVDZrbDl5NDB2UjZWT0Z0VThJc3BMUTJVYlNpV1lTLU5JUjVoWVI4TFI1emhDRzBqUE83ZC1aUFBOSWJHWTJiNWR0QWV2ZXBVeENXSXZEeHM1U0tQdlBZcVh6N0xLOVRLODJYNkZrTXJMUHVZam1qSDdOVzlFYnNiU3dVSHV0aHE0ZTF1cmZadGxfbjFDdmVnZzd4VHFNWnnSAa4BQVVfeXFMTVNqUjRLYktfREcxbkRDZlU4ZEVBWXhNeUw0MHJnUEtwY3MzbDgyNTU0YlhsYUthN1p5VldoUFAzaHRDN1NMQ0sxaURIR2hReWpoYnVmWkVJU3NUR0ZHOGJNYkVpYXJidWw5c1o4WXpCN1FhRldvdU1jQ05uMDlNbkJYcG9ZTlJZTHRlRFdLSzJsS3gwUlFTVjE0dTVQNmJJNnFBdzY3S2FoSU5XX1ZR?oc=5",
     "https://www.hltv.org/news/46342/splawik-departs-wildcard",
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nMkxqMnRKbkl2RHBIUi0weHN4QWlyS2N6SnBGaWktUDQ5VHhMWXAyWlBHUTRISDJWd043dUtoNy1aeHAxNU82NFRXd21sOWlEclZ1XzZaM2VuWUxfZy1QRXhOTmV6ZWpqYkdUd09QX2dVdUR5X3hxWUFxNkNVcUU?oc=5",
-    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNG11dTFqV2Fic19jcWJ1TEJEZE5WRFNLRjI0dmZOQ2hOYWZ4aldLWjFJTkdnNkZyUVV5Zkl0ejVfeFJZRkh4NktLX3c5eHBtWnItbnVDVWNNNW1PSkhER25iNjJfeWRpMEE4LTZEZVhicUt6OFhGSDIyYm9MRnBMRm9kZ2dqZ1JfcXM4?oc=5"
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNG11dTFqV2Fic19jcWJ1TEJEZE5WRFNLRjI0dmZOQ2hOYWZ4aldLWjFJTkdnNkZyUVV5Zkl0ejVfeFJZRkh4NktLX3c5eHBtWnItbnVDVWNNNW1PSkhER25iNjJfeWRpMEE4LTZEZVhicUt6OFhGSDIyYm9MRnBMRm9kZ2dqZ1JfcXM4?oc=5",
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qaGJpbFFJSFRpbEtwN18tSXpldTNkZExEdFBGUnV5SWxvcFJmYmhxUkRqZkNja05FYzRZaFBncVRHMTNTQ1hnTmNCQV93cGxibVVJeV9OVkNRX3FyOTlnaGlwcHByRWVMSUJRWXNWT28?oc=5"
   ],
   "_titles2": [
     "Xtreme подходит к матчу против Do Konca на DreamLeague 30 в качестве фаворита с небольшим отрывом по версии BETBOOM",
@@ -1351,7 +1351,7 @@
     "Makazze из NAVI занял 13-е место в топ-20 игроков года. Он впервые попал в рейтинг",
     "B1t занял 11-е место в топ-20 игроков года. Он попал в рейтинг пятый раз в карьере"
   ],
-  "_last_collect": "2027-01-02T02:01:33.628860+00:00",
+  "_last_collect": "2027-01-02T02:10:52.457153+00:00",
   "b95dbc8c": {
     "text": "<b>⚡ НОВОСТЬ: Победитель матча Xtreme и Do Konca на DreamLeague 30 сыграет с NAVI</b>\n\n11 декабря на DreamLeague 30 пройдет матч Xtreme против Do Konca. Победитель этой встречи встретится с NAVI в четвертьфинале лузеров.\n\nИсточник: <a href=\"https://cyber.sports.ru/betting/1117465530-xtreme-podxodit-k-matchu-protiv-do-konca-na-dreamleague-30-v-kachestve.html\">Sports.ru Кибер</a>",
     "photo": "https://cyber.sports.ru/dynamic_images/news/111/746/553/0/share/6e398e_no_text_300x300.jpg",
